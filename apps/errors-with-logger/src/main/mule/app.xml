@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:db="http://www.mulesoft.org/schema/mule/db"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd">
+
+  <import file="tenavu/errors-with-logger.xml"/>
+  <configuration defaultErrorHandler-ref="tenavu-errors"/>
+
+  <http:listener-config name="in"><http:listener-connection host="localhost" port="${http.port}"/></http:listener-config>
+  <http:request-config name="out"><http:request-connection host="localhost" port="${http.port}"/></http:request-config>
+  <db:config name="h2"><db:generic-connection url="jdbc:h2:mem:tests" driverClassName="org.h2.Driver"/></db:config>
+
+  <flow name="backend">
+    <http:listener config-ref="in" path="/backend/{status}">
+      <http:response statusCode="#[attributes.uriParams.status]"/>
+    </http:listener>
+    <set-payload value='#[output application/json --- {reason: "upstream-body-marker"}]'/>
+  </flow>
+
+  <flow name="raised">
+    <http:listener config-ref="in" path="/raised">
+      <http:error-response statusCode="#[vars.tenavuErrorStatus default 500]">
+        <http:body><![CDATA[#[output application/problem+json --- vars.tenavuErrorBody default {title: "Internal error", status: 500}]]]></http:body>
+        <http:headers><![CDATA[#[vars.tenavuErrorHeaders default {}]]]></http:headers>
+      </http:error-response>
+    </http:listener>
+    <flow-ref name="case-raised"/>
+  </flow>
+
+  <sub-flow name="case-sub"><logger level="DEBUG" message="sub"/></sub-flow>
+
+  <flow name="case-raised">
+    <raise-error type="APP:BROKEN" description="real-message-marker"/>
+  </flow>
+
+  <flow name="upstream">
+    <http:listener config-ref="in" path="/upstream/{status}">
+      <http:error-response statusCode="#[vars.tenavuErrorStatus default 500]">
+        <http:body><![CDATA[#[output application/problem+json --- vars.tenavuErrorBody default {title: "Internal error", status: 500}]]]></http:body>
+        <http:headers><![CDATA[#[vars.tenavuErrorHeaders default {}]]]></http:headers>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="out" method="GET" path="#['/backend/' ++ attributes.uriParams.status]"/>
+  </flow>
+
+  <flow name="missing">
+    <http:listener config-ref="in" path="/missing">
+      <http:error-response statusCode="#[vars.tenavuErrorStatus default 500]">
+        <http:body><![CDATA[#[output application/problem+json --- vars.tenavuErrorBody default {title: "Internal error", status: 500}]]]></http:body>
+        <http:headers><![CDATA[#[vars.tenavuErrorHeaders default {}]]]></http:headers>
+      </http:error-response>
+    </http:listener>
+    <flow-ref name="case-missing"/>
+  </flow>
+
+  <flow name="case-missing">
+    <http:request config-ref="out" method="GET" path="/backend/404"/>
+  </flow>
+
+  <flow name="no-http">
+    <set-variable variableName="httpStatus" value="#[418]"/>
+    <raise-error type="APP:BROKEN"/>
+  </flow>
+
+  <flow name="bad-sql">
+    <db:select config-ref="h2"><db:sql>SELECT broken_statement_marker FROM</db:sql></db:select>
+  </flow>
+
+  <flow name="database">
+    <http:listener config-ref="in" path="/database">
+      <http:error-response statusCode="#[vars.tenavuErrorStatus default 500]">
+        <http:body><![CDATA[#[output application/problem+json --- vars.tenavuErrorBody default {title: "Internal error", status: 500}]]]></http:body>
+        <http:headers><![CDATA[#[vars.tenavuErrorHeaders default {}]]]></http:headers>
+      </http:error-response>
+    </http:listener>
+    <flow-ref name="bad-sql"/>
+  </flow>
+
+  <flow name="own">
+    <http:listener config-ref="in" path="/own">
+      <http:error-response statusCode="#[vars.tenavuErrorStatus default 500]">
+        <http:body><![CDATA[#[output application/problem+json --- vars.tenavuErrorBody default {title: "Internal error", status: 500}]]]></http:body>
+        <http:headers><![CDATA[#[vars.tenavuErrorHeaders default {}]]]></http:headers>
+      </http:error-response>
+    </http:listener>
+    <flow-ref name="case-raised"/>
+    <error-handler>
+      <on-error-continue type="APP:LEFT"/>
+      <on-error ref="tenavu-errors-on-error"/>
+    </error-handler>
+  </flow>
+
+  <flow name="retries">
+    <http:listener config-ref="in" path="/retries">
+      <http:error-response statusCode="#[vars.tenavuErrorStatus default 500]">
+        <http:body><![CDATA[#[output application/problem+json --- vars.tenavuErrorBody default {title: "Internal error", status: 500}]]]></http:body>
+        <http:headers><![CDATA[#[vars.tenavuErrorHeaders default {}]]]></http:headers>
+      </http:error-response>
+    </http:listener>
+    <until-successful maxRetries="2" millisBetweenRetries="10">
+      <flow-ref name="case-retried"/>
+    </until-successful>
+  </flow>
+
+  <flow name="case-retried">
+    <raise-error type="APP:BROKEN"/>
+  </flow>
+
+  <flow name="composite">
+    <http:listener config-ref="in" path="/composite">
+      <http:error-response statusCode="#[vars.tenavuErrorStatus default 500]">
+        <http:body><![CDATA[#[output application/problem+json --- vars.tenavuErrorBody default {title: "Internal error", status: 500}]]]></http:body>
+        <http:headers><![CDATA[#[vars.tenavuErrorHeaders default {}]]]></http:headers>
+      </http:error-response>
+    </http:listener>
+    <scatter-gather>
+      <route><flow-ref name="case-left"/></route>
+      <route><flow-ref name="case-right"/></route>
+    </scatter-gather>
+  </flow>
+
+  <flow name="case-left"><raise-error type="APP:LEFT"/></flow>
+  <flow name="case-right"><raise-error type="APP:RIGHT"/></flow>
+</mule>
