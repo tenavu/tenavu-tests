@@ -12,7 +12,7 @@ Tracker: Linear brunosouzas, team SW, label mulesoft
 Approver: brunosouzas
 Docs: README.md, AGENTS.md; external: brain vault 10-personal/projects/mulesoft/tenavu/
 
-- Test: `sh scripts/run.sh`
+- Test: `sh scripts/run.sh` (`apps/` one by one, then `src/it` with maven-invoker)
 - Deliver and verify: nothing is delivered
 
 ## Rules

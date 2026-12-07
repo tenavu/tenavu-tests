@@ -17,3 +17,19 @@ Needs Java 17, Maven 3.9 and Git (`mise install`). The connectors are built from
 | `apps/errors-with-logger` | `tenavu/errors-with-logger.xml`: one `error` event per failure, written by the logger |
 | `apps/errors-wrong-file` | `tenavu/errors.xml` with the logger present: the warning |
 | `apps/errors-without-logger` | the logger's file without the logger: it does not build or deploy |
+
+The applications of `src/it/<connector>` run with maven-invoker, one invocation for each set of
+properties (`invoker.properties`), checked by `verify.groovy`. Their log is `.build/it.log`, and each
+application's is `target/it/<connector>/<name>/build.log`. The Mule, MUnit and Mule connector versions are in `pom.xml`; each
+application's pom names the tenavu connector's version (`1.0.0-SNAPSHOT`).
+
+| Folder | What it tests |
+|---|---|
+| `tenavu-errors/company-catalog` | an error catalog from a company's jar, under the application's own rows |
+| `tenavu-errors/fail-*` | an invalid table and a missing environment name stop the deployment |
+| `tenavu-errors/no-table`, `own-configuration` | the default table answers; the import next to the application's own configuration |
+| `tenavu-logger/automatic-*` | automatic flow and call events on a runtime, and their registration |
+| `tenavu-logger/company-policy`, `header-list` | a data policy from a company's jar; an own header list and a keyed hash |
+| `tenavu-logger/config-element*` | the values of the global element |
+| `tenavu-logger/debug-session`, `summary` | the debug session and the execution summary |
+| `tenavu-logger/fail-*` | wrong properties stop the deployment |
