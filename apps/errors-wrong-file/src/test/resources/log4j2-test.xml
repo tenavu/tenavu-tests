@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+  <Appenders>
+    <Console name="Console" target="SYSTEM_OUT"><PatternLayout pattern="%-5p %c: %m%n"/></Console>
+    <File name="Events" fileName="${sys:events.file:-target/runner-events.log}"><PatternLayout pattern="%m%n" charset="UTF-8"/></File>
+    <File name="Everything" fileName="${sys:all.file:-target/runner.log}"><PatternLayout pattern="%-5p %c: %m%n" charset="UTF-8"/></File>
+  </Appenders>
+  <Loggers>
+    <Logger name="tenavu.logger" level="INFO">
+      <AppenderRef ref="Events"/>
+      <AppenderRef ref="Everything"/>
+    </Logger>
+    <Root level="INFO">
+      <AppenderRef ref="Console"/>
+      <AppenderRef ref="Everything"/>
+    </Root>
+  </Loggers>
+</Configuration>
