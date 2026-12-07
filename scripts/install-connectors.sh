@@ -11,6 +11,8 @@ for name in tenavu-logger tenavu-errors; do
   dir="$root/.build/$name"
   [ -d "$dir/.git" ] || git clone -q "https://github.com/tenavu/$name.git" "$dir"
   git -C "$dir" fetch -q origin
+  # By SHA too: a pinned commit may be on no branch any more (a squashed pull request).
+  git -C "$dir" fetch -q origin "$ref"
   git -C "$dir" checkout -q --force --detach "$ref"
   git -C "$dir" clean -qfdx
   (cd "$dir" && mvn -B -q -s "$root/.mvn/settings.xml" -gs "$root/.mvn/settings.xml" \

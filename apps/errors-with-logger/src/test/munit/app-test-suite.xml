@@ -21,6 +21,8 @@
     <munit:validation>
       <munit-tools:assert-equals actual="#[attributes.statusCode]" expected="#[500]"/>
       <munit-tools:assert-equals actual="#[payload.&quot;type&quot;]" expected="#['urn:tenavu:problem:internal']"/>
+      <munit-tools:assert-equals actual="#[payload.title]" expected="#['Internal error']"/>
+      <munit-tools:assert-equals actual="#[payload.detail]" expected="#['real-message-marker']"/>
       <munit-tools:assert-equals actual="#[sizeOf(((readUrl(&quot;file://&quot; ++ p('events.file'), &quot;text/plain&quot;) splitBy &quot;\n&quot;) filter (($ contains '&quot;t-raised&quot;') and ($ contains '&quot;tenavu.trace_point&quot;:&quot;error&quot;')) map read($, &quot;application/json&quot;)))]" expected="#[1]"/>
       <munit-tools:assert-equals actual="#[((readUrl(&quot;file://&quot; ++ p('events.file'), &quot;text/plain&quot;) splitBy &quot;\n&quot;) filter (($ contains '&quot;t-raised&quot;') and ($ contains '&quot;tenavu.trace_point&quot;:&quot;error&quot;')) map read($, &quot;application/json&quot;))[0].&quot;tenavu.problem.type&quot;]" expected="#['urn:tenavu:problem:internal']"/>
       <munit-tools:assert-equals actual="#[((readUrl(&quot;file://&quot; ++ p('events.file'), &quot;text/plain&quot;) splitBy &quot;\n&quot;) filter (($ contains '&quot;t-raised&quot;') and ($ contains '&quot;tenavu.trace_point&quot;:&quot;error&quot;')) map read($, &quot;application/json&quot;))[0].&quot;exception.message&quot; contains 'real-message-marker']" expected="#[true]"/>
@@ -75,7 +77,7 @@
   </munit:test>
 
   <munit:test name="Last item of a flow's handler">
-    <munit:enable-flow-sources><munit:enable-flow-source value="own"/></munit:enable-flow-sources>
+    <munit:enable-flow-sources><munit:enable-flow-source value="own"/><munit:enable-flow-source value="backend"/></munit:enable-flow-sources>
     <munit:execution>
       <http:request config-ref="out" method="GET" path="/own">
         <http:headers><![CDATA[#[{"X-Correlation-ID": "t-own"}]]]></http:headers>
@@ -83,8 +85,9 @@
       </http:request>
     </munit:execution>
     <munit:validation>
-      <munit-tools:assert-equals actual="#[attributes.statusCode]" expected="#[500]"/>
+      <munit-tools:assert-equals actual="#[attributes.statusCode]" expected="#[404]"/>
       <munit-tools:assert-equals actual="#[sizeOf(((readUrl(&quot;file://&quot; ++ p('events.file'), &quot;text/plain&quot;) splitBy &quot;\n&quot;) filter (($ contains '&quot;t-own&quot;') and ($ contains '&quot;tenavu.trace_point&quot;:&quot;error&quot;')) map read($, &quot;application/json&quot;)))]" expected="#[1]"/>
+      <munit-tools:assert-equals actual="#[((readUrl(&quot;file://&quot; ++ p('events.file'), &quot;text/plain&quot;) splitBy &quot;\n&quot;) filter (($ contains '&quot;t-own&quot;') and ($ contains '&quot;tenavu.trace_point&quot;:&quot;error&quot;')) map read($, &quot;application/json&quot;))[0].&quot;tenavu.flow.name&quot;]" expected="#['own']"/>
     </munit:validation>
   </munit:test>
 
@@ -132,6 +135,7 @@
       <munit-tools:assert-equals actual="#[payload.status]" expected="#[404]"/>
       <munit-tools:verify-call processor="tenavu-logger:log" times="1"/>
       <munit-tools:assert-equals actual="#[(readUrl(&quot;file://&quot; ++ p('all.file'), &quot;text/plain&quot;) as String) contains 'could not be handed to tenavu-logger']" expected="#[true]"/>
+      <munit-tools:assert-equals actual="#[(readUrl(&quot;file://&quot; ++ p('all.file'), &quot;text/plain&quot;) splitBy &quot;\n&quot;) filter ($ contains 'could not be handed') map trim($)]" expected="#[['WARN  com.tenavu.errors: tenavu-errors: the error event could not be handed to tenavu-logger']]"/>
     </munit:validation>
   </munit:test>
 

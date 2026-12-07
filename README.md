@@ -16,4 +16,4 @@ Needs Java 17, Maven 3.9 and Git (`mise install`). The connectors are built from
 |---|---|
 | `apps/errors-with-logger` | `tenavu/errors-with-logger.xml`: one `error` event per failure, written by the logger |
 | `apps/errors-wrong-file` | `tenavu/errors.xml` with the logger present: the warning |
-| `apps/errors-without-logger` | the logger's file without the logger: the deployment fails |
+| `apps/errors-without-logger` | the logger's file without the logger: it does not build or deploy |

@@ -10,8 +10,9 @@
 
   <munit:test name="Without the logger">
     <munit:execution><flow-ref name="idle"/></munit:execution>
+    <!-- Never runs: the application must not build. A run that reaches this test is a failure. -->
     <munit:validation>
-      <munit-tools:assert-equals actual="#[sizeOf((readUrl(&quot;file://&quot; ++ p('all.file'), &quot;text/plain&quot;) splitBy &quot;\n&quot;) filter ($ contains 'import tenavu/errors-with-logger.xml'))]" expected="#[1]"/>
+      <munit-tools:fail message="the application built without tenavu-logger"/>
     </munit:validation>
   </munit:test>
 </mule>

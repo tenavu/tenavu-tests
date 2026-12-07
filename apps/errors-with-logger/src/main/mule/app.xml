@@ -87,7 +87,7 @@
         <http:headers><![CDATA[#[vars.tenavuErrorHeaders default {}]]]></http:headers>
       </http:error-response>
     </http:listener>
-    <flow-ref name="case-raised"/>
+    <http:request config-ref="out" method="GET" path="/backend/404"/>
     <error-handler>
       <on-error-continue type="APP:LEFT"/>
       <on-error ref="tenavu-errors-on-error"/>
