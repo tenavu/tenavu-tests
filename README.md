@@ -25,7 +25,7 @@ application's pom names the tenavu connector's version (`1.0.0-SNAPSHOT`).
 
 | Folder | What it tests |
 |---|---|
-| `tenavu-audit/fail-*` | a step with no outcome or no configuration, no environment name and an unknown layer: the runtime refuses the application |
+| `tenavu-audit/fail-*` | a step with no outcome, no configuration, no environment name or an unknown layer: the runtime refuses the application |
 | `tenavu-errors/company-catalog` | an error catalog from a company's jar, under the application's own rows |
 | `tenavu-errors/fail-*` | an invalid table and a missing environment name stop the deployment |
 | `tenavu-errors/no-table`, `own-configuration` | the default table answers; the import next to the application's own configuration |
