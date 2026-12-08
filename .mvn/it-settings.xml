@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The settings of the invoker builds (src/it): no server, no credential, only the public repository
+  mule-maven-plugin needs beyond the one each application declares.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+  <profiles>
+    <profile>
+      <id>mulesoft-public</id>
+      <repositories>
+        <repository><id>mulesoft-public</id><url>https://repository.mulesoft.org/nexus/content/repositories/public/</url></repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository><id>mulesoft-public</id><url>https://repository.mulesoft.org/nexus/content/repositories/public/</url></pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>mulesoft-public</activeProfile>
+  </activeProfiles>
+</settings>
