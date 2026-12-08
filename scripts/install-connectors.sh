@@ -4,7 +4,7 @@
 # To try another commit, edit the file under refs/.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
-for name in tenavu-logger tenavu-errors; do
+for name in tenavu-logger tenavu-errors tenavu-audit; do
   ref=$(cat "$root/refs/$name")
   case $ref in *[!0-9a-f]*) echo "refs/$name is not a commit SHA" >&2; exit 1 ;; esac
   [ "${#ref}" -eq 40 ] || { echo "refs/$name is not a full commit SHA" >&2; exit 1; }

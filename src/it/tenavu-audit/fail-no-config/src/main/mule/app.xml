@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:tenavu-audit="http://tenavu.com/schema/mule/tenavu-audit"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://tenavu.com/schema/mule/tenavu-audit http://tenavu.com/schema/mule/tenavu-audit/current/mule-tenavu-audit.xsd">
+
+  <configuration-properties file="app.properties"/>
+
+  <flow name="main">
+    <tenavu-audit:audit action="update" resourceType="order" outcome="success"/>
+  </flow>
+</mule>
