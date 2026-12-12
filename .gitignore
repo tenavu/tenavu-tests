@@ -1,3 +1,6 @@
 target/
 .build/
 .mule/
+layers/out/
+layers/logs/
+__pycache__/

@@ -13,6 +13,7 @@ Approver: brunosouzas
 Docs: README.md, AGENTS.md; external: brain vault 10-personal/projects/mulesoft/tenavu/
 
 - Test: `sh scripts/run.sh` (`apps/` one by one, then `src/it` with maven-invoker)
+- Three layers: `sh layers/scripts/build.sh`, then `docker compose -f layers/compose.yaml up --build -d`, `sh layers/scripts/scenarios.sh`, `sh layers/scripts/fetch-contract.sh` and `uv run --with jsonschema python layers/scripts/check.py` (`layers/README.md`)
 - Deliver and verify: nothing is delivered
 
 ## Rules
