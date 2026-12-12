@@ -34,3 +34,12 @@ application's pom names the tenavu connector's version (`1.0.0-SNAPSHOT`).
 | `tenavu-logger/config-element*` | the values of the global element |
 | `tenavu-logger/debug-session`, `summary` | the debug session and the execution summary |
 | `tenavu-logger/fail-*` | wrong properties stop the deployment |
+
+## Three layers and the benchmark
+
+[`layers`](layers/README.md) has three applications (experience, process and system API, with a
+queue) that follow one correlation id and one error across them, in 12 scenarios, with the three
+connectors as published on the Central Portal. [`bench`](bench/README.md) times the connectors against
+Mule's own logger and error handler. Neither is run by `scripts/run.sh`: each README says how.
+
+They came from `tenavu-examples`, which is now one application to import into Anypoint Studio.
