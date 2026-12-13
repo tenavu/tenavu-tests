@@ -21,8 +21,9 @@ TENAVU_ERRORS=../tenavu-errors sh scripts/run.sh
 ```
 
 `TENAVU_LOGGER` and `TENAVU_AUDIT` do the same. The connectors that you do not name still come from
-`refs/`. The path starts at this repository, and Maven builds in that folder. The first lines of the
-output say where each connector came from.
+`refs/`. The path starts at this repository. Maven runs `clean install` in that folder, so its `target/` is
+replaced, and the version there has to be `1.0.0-SNAPSHOT`. The first lines of the output say where each
+connector came from.
 
 ## What is here
 
