@@ -8,9 +8,24 @@ whole application lives here. It runs on demand and blocks no pull request or re
 sh scripts/run.sh
 ```
 
-Needs Java 17, Maven 3.9 and Git (`mise install`). The connectors are built from the commits in
-`refs/`; change a file there to test another commit. Nothing here uses your own Maven settings or
-`~/.m2`.
+Needs Java 17, Maven 3.9 and Git (`mise install`). The first run downloads a lot. Nothing here uses your own
+Maven settings or `~/.m2`.
+
+## Test your change of a connector
+
+The connectors are built from the commits in `refs/`, which are on the `main` of each one. To test your
+own code, also before you commit it, give the folder of your clone, or of your fork's:
+
+```bash
+TENAVU_ERRORS=../tenavu-errors sh scripts/run.sh
+```
+
+`TENAVU_LOGGER` and `TENAVU_AUDIT` do the same. The connectors that you do not name still come from
+`refs/`. The path starts at this repository. Maven runs `clean install` in that folder, so its `target/` is
+replaced, and the version there has to be `1.0.0-SNAPSHOT`. The first lines of the output say where each
+connector came from.
+
+## What is here
 
 | Application | What it tests |
 |---|---|
@@ -43,3 +58,10 @@ connectors as published on the Central Portal. [`bench`](bench/README.md) times 
 Mule's own logger and error handler. Neither is run by `scripts/run.sh`: each README says how.
 
 They came from `tenavu-examples`, which is now one application to import into Anypoint Studio.
+
+They use the connectors published on the Central Portal, not `refs/` or your folder: they do not test a
+change that is not published yet.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).

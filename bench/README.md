@@ -36,7 +36,9 @@ under load, and nothing was measured on CloudHub.
 
 ## Run it
 
-Deploy the application (`mvn -f bench/pom.xml clean package`) to a standalone Mule CE, then:
+Build it with `sh layers/scripts/build.sh`, which takes the published connectors and not the ones that
+`scripts/install-connectors.sh` installed. Deploy `bench/target/*-mule-application.jar` to a standalone Mule
+CE, then:
 
 ```sh
 BASE=http://127.0.0.1:8081 sh bench/run.sh explicit baseline mule-logger tenavu-logger call call-log-request call-mule-logger audit error-default error-tenavu
