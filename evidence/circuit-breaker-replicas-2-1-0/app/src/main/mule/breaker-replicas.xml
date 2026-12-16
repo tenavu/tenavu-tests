@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:os="http://www.mulesoft.org/schema/mule/os"
+      xmlns:tenavu-circuit-breaker="http://tenavu.com/schema/mule/tenavu-circuit-breaker"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd
+        http://tenavu.com/schema/mule/tenavu-circuit-breaker http://tenavu.com/schema/mule/tenavu-circuit-breaker/current/mule-tenavu-circuit-breaker.xsd">
+
+  <http:listener-config name="listener">
+    <http:listener-connection host="0.0.0.0" port="8081"/>
+  </http:listener-config>
+
+  <tenavu-circuit-breaker:config name="breaker"/>
+
+  <!-- The control: a counter in a persistent Object Store of the Object Store connector. If both
+       replicas see one counter, the platform shares persistent stores across replicas. -->
+  <os:object-store name="control-store" persistent="true"/>
+
+  <!-- GET /cb/{key}?mode=fail|ok. Every answer says which replica gave it (X-Replica and the body).
+       The circuit opens when more than 50 % of the last 5 calls failed, once 5 were made, and stays
+       open for 60 s, so no reset happens during a run. -->
+  <flow name="call-through-the-circuit">
+    <http:listener config-ref="listener" path="/cb/{key}" allowedMethods="GET">
+      <http:response statusCode="#[vars.status default 200]">
+        <http:headers>#[{'X-Replica': server.host}]</http:headers>
+      </http:response>
+      <http:error-response statusCode="#[vars.status default 500]">
+        <http:body>#[output application/json --- {replica: server.host, result: 'unexpected', error: error.errorType.identifier}]</http:body>
+        <http:headers>#[{'X-Replica': server.host}]</http:headers>
+      </http:error-response>
+    </http:listener>
+    <try>
+      <tenavu-circuit-breaker:execute circuitBreakerKey="#[attributes.uriParams.key]"
+        windowSize="5" minimumCalls="5" failureRateThreshold="50" resetTimeout="60000"
+        failureErrorTypes="APP:BACKEND">
+        <choice>
+          <when expression="#[attributes.queryParams.mode == 'fail']">
+            <raise-error type="APP:BACKEND" description="The simulated backend failed"/>
+          </when>
+          <otherwise>
+            <set-payload value="ok"/>
+          </otherwise>
+        </choice>
+      </tenavu-circuit-breaker:execute>
+      <set-variable variableName="result" value="ok"/>
+      <set-variable variableName="status" value="#[200]"/>
+      <error-handler>
+        <on-error-continue type="APP:BACKEND">
+          <set-variable variableName="result" value="backend_failure"/>
+          <set-variable variableName="status" value="#[502]"/>
+        </on-error-continue>
+        <on-error-continue type="TENAVU-CIRCUIT-BREAKER:OPEN">
+          <set-variable variableName="result" value="circuit_open"/>
+          <set-variable variableName="status" value="#[503]"/>
+        </on-error-continue>
+      </error-handler>
+    </try>
+    <set-payload value="#[output application/json --- {replica: server.host, result: vars.result}]"/>
+  </flow>
+
+  <!-- GET /control/{key}: adds one to a persistent counter and answers its new value. -->
+  <flow name="control-counter">
+    <http:listener config-ref="listener" path="/control/{key}" allowedMethods="GET">
+      <http:response>
+        <http:headers>#[{'X-Replica': server.host}]</http:headers>
+      </http:response>
+    </http:listener>
+    <os:retrieve key="#[attributes.uriParams.key]" objectStore="control-store" target="count">
+      <os:default-value>#[0]</os:default-value>
+    </os:retrieve>
+    <os:store key="#[attributes.uriParams.key]" objectStore="control-store">
+      <os:value>#[vars.count as Number + 1]</os:value>
+    </os:store>
+    <set-payload value="#[output application/json --- {replica: server.host, count: vars.count as Number + 1}]"/>
+  </flow>
+</mule>

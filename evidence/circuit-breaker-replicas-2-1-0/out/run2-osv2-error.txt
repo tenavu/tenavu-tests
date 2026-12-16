@@ -1,0 +1,22 @@
+ERROR 1797432731166 ********************************************************************************
+Message               : Could not serialize object
+Element               : call-through-the-circuit/processors/0/processors/0 @ tenavu-cb-replicas-1c0bb6:breaker-replicas.xml:38
+Element DSL           : <tenavu-circuit-breaker:execute circuitBreakerKey="#[attributes.uriParams.key]" windowSize="5" minimumCalls="5" failureRateThreshold="50" resetTimeout="60000" failureErrorTypes="APP:BACKEND">
+<choice>
+<when expression="#[attributes.queryParams.mode == 'fail']">
+<raise-error type="APP:BACKEND" description="The simulated backend failed"></raise-error>
+</when>
+<otherwise>
+<set-payload value="ok"></set-payload>
+</otherwise>
+</choice>
+</tenavu-circuit-breaker:execute>
+Error type            : MULE:UNKNOWN
+FlowStack             : at call-through-the-circuit(call-through-the-circuit/processors/0/processors/0 @ tenavu-cb-replicas-1c0bb6:breaker-replicas.xml:38)
+--------------------------------------------------------------------------------
+Root Exception stack trace:
+java.lang.reflect.InaccessibleObjectException: Unable to make field private long[] java.util.BitSet.words accessible: module java.base does not "opens java.util" to module kryo.shaded
+	at java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+	at java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+	at java.base/java.lang.reflect.Field.checkCanSetAccessible(Field.java:178)
+	at java.base/java.lang.reflect.Field.setAccessible(Field.java:172)

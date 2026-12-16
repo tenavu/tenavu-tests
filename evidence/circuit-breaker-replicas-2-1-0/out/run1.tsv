@@ -1,0 +1,161 @@
+time	call	path	replica	status	body
+14:41:14.633	1	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 1
+}
+14:41:15.649	2	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 2
+}
+14:41:16.071	3	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 3
+}
+14:41:16.489	4	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "count": 1
+}
+14:41:17.532	5	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 4
+}
+14:41:17.970	6	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "count": 2
+}
+14:41:18.386	7	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 5
+}
+14:41:18.795	8	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "count": 3
+}
+14:41:19.211	9	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 6
+}
+14:41:19.629	10	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "count": 4
+}
+14:41:20.045	11	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 7
+}
+14:41:20.469	12	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 8
+}
+14:41:20.970	13	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "count": 5
+}
+14:41:21.383	14	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "count": 6
+}
+14:41:21.776	15	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "count": 7
+}
+14:41:22.197	16	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 9
+}
+14:41:22.608	17	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 10
+}
+14:41:23.016	18	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "count": 8
+}
+14:41:23.422	19	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 11
+}
+14:41:23.858	20	/control/ctl-run1	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	200	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "count": 12
+}
+14:41:24.295	1	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "backend_failure"
+}
+14:41:24.852	2	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "backend_failure"
+}
+14:41:25.345	3	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "backend_failure"
+}
+14:41:25.926	4	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "backend_failure"
+}
+14:41:26.350	5	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "backend_failure"
+}
+14:41:26.760	6	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "backend_failure"
+}
+14:41:27.171	7	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "circuit_open"
+}
+14:41:27.574	8	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "circuit_open"
+}
+14:41:28.037	9	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "backend_failure"
+}
+14:41:28.546	10	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "backend_failure"
+}
+14:41:29.017	11	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "circuit_open"
+}
+14:41:29.406	12	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "backend_failure"
+}
+14:41:29.806	13	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	502	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "backend_failure"
+}
+14:41:30.309	14	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "circuit_open"
+}
+14:41:30.755	15	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "circuit_open"
+}
+14:41:31.183	16	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "circuit_open"
+}
+14:41:31.591	17	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "circuit_open"
+}
+14:41:31.992	18	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "circuit_open"
+}
+14:41:32.409	19	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-mx8lw",
+  "result": "circuit_open"
+}
+14:41:32.827	20	/cb/cb-run1?mode=fail	tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt	503	{
+  "replica": "tenavu-cb-replicas-1c0bb6-86c8b99dbd-qpzmt",
+  "result": "circuit_open"
+}
