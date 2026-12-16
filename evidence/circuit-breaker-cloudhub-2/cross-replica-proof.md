@@ -1,5 +1,13 @@
 # Cross-replica shared state — evidence
 
+> **Correction, 2026-12-16.** The reading in §2, §3 and the interpretation below does not hold. Read
+> replica by replica, the table shows h96hz failing 5 times (calls 3, 4, 6, 7, 8) before its first
+> `503` at call 9, and mkxnx failing 5 times (calls 1, 2, 5, 11, 12) before its first `503` at call
+> 13. With `minimumCalls=5`, a separate state in each replica would also explain the sequence, so
+> "neither replica alone reached 5 failures" is wrong, and this run does not prove that the state is
+> shared: it is consistent with it. For the same reason, calls 11 and 16 fit the documented lack of a
+> cross-replica lock, and fit separate states too. The text below is kept as it was written.
+
 Deployment: `mule4-circuit-breaker-demo-app-test`, CloudHub 2.0, `test` environment, 2 replicas ×
 0.1 vCore. URL: `<the application URL>`.
 Both replicas observed (pod hostnames, from `X-Replica-Id`):
