@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:tenavu-circuit-breaker="http://tenavu.com/schema/mule/tenavu-circuit-breaker"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://tenavu.com/schema/mule/tenavu-circuit-breaker http://tenavu.com/schema/mule/tenavu-circuit-breaker/current/mule-tenavu-circuit-breaker.xsd">
+
+  <tenavu-circuit-breaker:config name="circuit-breaker"/>
+
+  <!-- One call through the circuit of vars.key. Two calls in the window, both failures, open it; only
+       APP:BACKEND_DOWN counts as a failure. -->
+  <flow name="call">
+    <tenavu-circuit-breaker:execute circuitBreakerKey="#[vars.key]" windowSize="2" minimumCalls="2"
+        failureRateThreshold="50" resetTimeout="60000" failureErrorTypes="APP:BACKEND_DOWN">
+      <flow-ref name="backend"/>
+    </tenavu-circuit-breaker:execute>
+  </flow>
+
+  <!-- The same circuit, OPEN for 500 ms only. -->
+  <flow name="call-short-reset">
+    <tenavu-circuit-breaker:execute circuitBreakerKey="#[vars.key]" windowSize="2" minimumCalls="2"
+        failureRateThreshold="50" resetTimeout="500" failureErrorTypes="APP:BACKEND_DOWN">
+      <flow-ref name="backend"/>
+    </tenavu-circuit-breaker:execute>
+  </flow>
+
+  <!-- The backend: vars.mode down raises APP:BACKEND_DOWN, invalid raises APP:INVALID, anything else
+       answers "called". -->
+  <sub-flow name="backend">
+    <choice>
+      <when expression="#[vars.mode == 'down']">
+        <raise-error type="APP:BACKEND_DOWN" description="The backend is down."/>
+      </when>
+      <when expression="#[vars.mode == 'invalid']">
+        <raise-error type="APP:INVALID" description="The request is invalid."/>
+      </when>
+      <otherwise>
+        <set-payload value="called"/>
+      </otherwise>
+    </choice>
+  </sub-flow>
+
+  <!-- One call per mode of vars.modes, through the flow vars.via (call by default). The payload is the
+       list of results: "called", or the error type that came out of the call. -->
+  <flow name="calls">
+    <set-variable variableName="results" value="#[[]]"/>
+    <foreach collection="#[vars.modes]">
+      <set-variable variableName="mode" value="#[payload]"/>
+      <try>
+        <flow-ref name="#[vars.via default 'call']"/>
+        <error-handler>
+          <on-error-continue>
+            <set-payload value="#[error.errorType.namespace ++ ':' ++ error.errorType.identifier]"/>
+          </on-error-continue>
+        </error-handler>
+      </try>
+      <set-variable variableName="results" value="#[vars.results + payload]"/>
+    </foreach>
+    <set-payload value="#[vars.results]"/>
+  </flow>
+</mule>

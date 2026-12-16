@@ -13,17 +13,18 @@ Maven settings or `~/.m2`.
 
 ## Test your change of a connector
 
-The connectors are built from the commits in `refs/`, which are on the `main` of each one. To test your
-own code, also before you commit it, give the folder of your clone, or of your fork's:
+The applications use the connectors released on Maven Central, at the versions in `pom.xml` (and in each
+pom of `apps/`). To test your own code, also before you commit it, give the folder of your clone, or of
+your fork's:
 
 ```bash
 TENAVU_ERRORS=../tenavu-errors sh scripts/run.sh
 ```
 
-`TENAVU_LOGGER` and `TENAVU_AUDIT` do the same. The connectors that you do not name still come from
-`refs/`. The path starts at this repository. Maven runs `clean install` in that folder, so its `target/` is
-replaced, and the version there has to be `1.0.0-SNAPSHOT`. The first lines of the output say where each
-connector came from.
+`TENAVU_LOGGER`, `TENAVU_AUDIT` and `TENAVU_CIRCUIT_BREAKER` do the same. The connectors that you do not
+name still come from Maven Central. The path starts at this repository. Maven runs `clean install` in that
+folder, so its `target/` is replaced, and every application is built with that folder's version instead of
+the released one. The first lines of the output say where each connector came from.
 
 ## What is here
 
@@ -36,10 +37,12 @@ connector came from.
 The applications of `src/it/<connector>` run with maven-invoker, one invocation for each set of
 properties (`invoker.properties`), checked by `verify.groovy`. Their log is `.build/it.log`, and each
 application's is `target/it/<connector>/<name>/build.log`. The Mule, MUnit and Mule connector versions are in `pom.xml`; each
-application's pom names the tenavu connector's version (`1.0.0-SNAPSHOT`).
+application's pom names the tenavu connector through the version properties of `pom.xml`.
 
 | Folder | What it tests |
 |---|---|
+| `tenavu-circuit-breaker/circuit` | an error outside `failureErrorTypes` does not open the circuit; two keys are independent; a failed HALF_OPEN test call opens it again at once |
+| `tenavu-circuit-breaker/no-config` | `execute` with no `tenavu-circuit-breaker:config` element deploys, and its circuit opens |
 | `tenavu-audit/fail-*` | a step with no outcome, no configuration, no environment name or an unknown layer: the runtime refuses the application |
 | `tenavu-errors/company-catalog` | an error catalog from a company's jar, under the application's own rows |
 | `tenavu-errors/fail-*` | an invalid table and a missing environment name stop the deployment |
@@ -54,13 +57,13 @@ application's pom names the tenavu connector's version (`1.0.0-SNAPSHOT`).
 
 [`layers`](layers/README.md) has three applications (experience, process and system API, with a
 queue) that follow one correlation id and one error across them, in 12 scenarios, with the three
-connectors as published on the Central Portal. [`bench`](bench/README.md) times the connectors against
+connectors released on Maven Central. [`bench`](bench/README.md) times the connectors against
 Mule's own logger and error handler. Neither is run by `scripts/run.sh`: each README says how.
 
 They came from `tenavu-examples`, which is now one application to import into Anypoint Studio.
 
-They use the connectors published on the Central Portal, not `refs/` or your folder: they do not test a
-change that is not published yet.
+They use the connectors released on Maven Central, not your folder: they do not test a change that is
+not released yet.
 
 ## License
 

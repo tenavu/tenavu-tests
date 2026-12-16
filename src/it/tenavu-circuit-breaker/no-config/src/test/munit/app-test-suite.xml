@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:munit="http://www.mulesoft.org/schema/mule/munit"
+      xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+        http://www.mulesoft.org/schema/mule/munit-tools http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+
+  <munit:config name="app-test-suite.xml"/>
+
+  <!-- Each test has its own key: the persistent Object Store keeps a circuit across tests, and MUnit
+       runs them in any order. -->
+
+  <munit:test name="calls-without-config" description="With no config element, a call goes through.">
+    <munit:execution>
+      <set-variable variableName="key" value="no-config-ok"/>
+      <set-variable variableName="modes" value="#[['ok']]"/>
+      <flow-ref name="calls"/>
+      <munit-tools:assert-that expression="#[payload]" is="#[MunitTools::equalTo(['called'])]"/>
+    </munit:execution>
+  </munit:test>
+
+  <munit:test name="opens-without-config" description="With no config element, two failures open the circuit.">
+    <munit:execution>
+      <set-variable variableName="key" value="no-config-open"/>
+      <set-variable variableName="modes" value="#[['down', 'down', 'ok']]"/>
+      <flow-ref name="calls"/>
+      <munit-tools:assert-that expression="#[payload]" is="#[MunitTools::equalTo(['APP:BACKEND_DOWN', 'APP:BACKEND_DOWN', 'TENAVU-CIRCUIT-BREAKER:OPEN'])]"/>
+    </munit:execution>
+  </munit:test>
+</mule>

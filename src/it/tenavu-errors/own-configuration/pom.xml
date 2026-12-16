@@ -21,7 +21,7 @@
     <dependency>
       <groupId>com.tenavu</groupId>
       <artifactId>tenavu-errors-connector</artifactId>
-      <version>1.0.0-SNAPSHOT</version>
+      <version>@tenavu-errors.version@</version>
       <classifier>mule-plugin</classifier>
     </dependency>
     <dependency>
