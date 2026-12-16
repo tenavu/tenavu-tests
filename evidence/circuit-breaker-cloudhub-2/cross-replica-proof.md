@@ -1,5 +1,16 @@
 # Cross-replica shared state — evidence
 
+> **Correction, 2026-12-16.** The reading in §2, §3 and the interpretation below does not hold. Read
+> replica by replica, the table shows h96hz failing 5 times (calls 3, 4, 6, 7, 8) before its first
+> `503` at call 9, and mkxnx failing 5 times (calls 1, 2, 5, 11, 12) before its first `503` at call
+> 13. "Neither replica alone reached 5 failures" is wrong. Each replica blocked exactly after its own
+> fifth failure, which is what a separate state per replica gives. With one shared state, read on
+> every call, calls 1 to 5 would have opened the circuit and call 6 would have been a 503; calls 6 to
+> 8 and 11 went through. A shared state explains the sequence only if writes were lost. So this run
+> does not show that the state is shared, and it points the other way. Call 16 fits a separate state
+> if 10 s (`resetTimeout`) had passed on h96hz since call 9; the calls have no timestamps. This
+> reading assumes the calls were sent one after another. The text below is kept as it was written.
+
 Deployment: `mule4-circuit-breaker-demo-app-test`, CloudHub 2.0, `test` environment, 2 replicas ×
 0.1 vCore. URL: `<the application URL>`.
 Both replicas observed (pod hostnames, from `X-Replica-Id`):
