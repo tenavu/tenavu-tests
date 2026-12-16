@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   One layer of the three-layer example. Mule CE only: public repositories, no credential, no
-  enterprise artifact. The three tenavu connectors are SNAPSHOTs on the Central Portal until their
-  first release.
+  enterprise artifact. The three tenavu connectors come from Maven Central.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -21,9 +20,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
     <app.runtime>4.9.0</app.runtime>
-    <tenavu-logger.version>1.0.0-SNAPSHOT</tenavu-logger.version>
-    <tenavu-errors.version>1.0.0-SNAPSHOT</tenavu-errors.version>
-    <tenavu-audit.version>1.0.0-SNAPSHOT</tenavu-audit.version>
+    <tenavu-logger.version>1.0.0</tenavu-logger.version>
+    <tenavu-errors.version>1.0.0</tenavu-errors.version>
+    <tenavu-audit.version>1.0.0</tenavu-audit.version>
     <mule-maven-plugin.version>4.9.1</mule-maven-plugin.version>
     <mule-http-connector.version>1.11.3</mule-http-connector.version>
     <mule-apikit-module.version>1.13.7</mule-apikit-module.version>
@@ -133,17 +132,6 @@
       <url>https://repository.mulesoft.org/releases/</url>
       <snapshots>
         <enabled>false</enabled>
-      </snapshots>
-    </repository>
-    <!-- The tenavu connectors' SNAPSHOTs; remove with their first release. -->
-    <repository>
-      <id>central-snapshots</id>
-      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-      <releases>
-        <enabled>false</enabled>
-      </releases>
-      <snapshots>
-        <enabled>true</enabled>
       </snapshots>
     </repository>
   </repositories>

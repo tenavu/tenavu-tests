@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:munit="http://www.mulesoft.org/schema/mule/munit"
+      xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+        http://www.mulesoft.org/schema/mule/munit-tools http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+
+  <munit:config name="app-test-suite.xml"/>
+
+  <!-- Each test has its own key: the persistent Object Store keeps a circuit across tests, and MUnit
+       runs them in any order. -->
+
+  <munit:test name="error-outside-the-list" description="An error outside failureErrorTypes passes through and does not open the circuit.">
+    <munit:execution>
+      <set-variable variableName="key" value="outside-the-list"/>
+      <set-variable variableName="modes" value="#[['invalid', 'invalid', 'invalid', 'ok']]"/>
+      <flow-ref name="calls"/>
+      <munit-tools:assert-that expression="#[payload]" is="#[MunitTools::equalTo(['APP:INVALID', 'APP:INVALID', 'APP:INVALID', 'called'])]"/>
+    </munit:execution>
+  </munit:test>
+
+  <munit:test name="keys-are-independent" description="With the circuit of one key open, another key still calls the backend.">
+    <munit:execution>
+      <set-variable variableName="key" value="key-a"/>
+      <set-variable variableName="modes" value="#[['down', 'down', 'ok']]"/>
+      <flow-ref name="calls"/>
+      <munit-tools:assert-that expression="#[payload]" is="#[MunitTools::equalTo(['APP:BACKEND_DOWN', 'APP:BACKEND_DOWN', 'TENAVU-CIRCUIT-BREAKER:OPEN'])]"/>
+      <set-variable variableName="key" value="key-b"/>
+      <set-variable variableName="modes" value="#[['ok']]"/>
+      <flow-ref name="calls"/>
+      <munit-tools:assert-that expression="#[payload]" is="#[MunitTools::equalTo(['called'])]"/>
+    </munit:execution>
+  </munit:test>
+
+  <munit:test name="failed-test-call-reopens" description="A failed HALF_OPEN test call opens the circuit again at once, with no new window.">
+    <munit:execution>
+      <set-variable variableName="key" value="half-open"/>
+      <set-variable variableName="via" value="call-short-reset"/>
+      <set-variable variableName="modes" value="#[['down', 'down', 'ok']]"/>
+      <flow-ref name="calls"/>
+      <munit-tools:assert-that expression="#[payload]" is="#[MunitTools::equalTo(['APP:BACKEND_DOWN', 'APP:BACKEND_DOWN', 'TENAVU-CIRCUIT-BREAKER:OPEN'])]"/>
+      <!-- After resetTimeout: the next call is the HALF_OPEN test call. -->
+      <munit-tools:sleep time="800"/>
+      <set-variable variableName="modes" value="#[['down', 'ok']]"/>
+      <flow-ref name="calls"/>
+      <munit-tools:assert-that expression="#[payload]" is="#[MunitTools::equalTo(['APP:BACKEND_DOWN', 'TENAVU-CIRCUIT-BREAKER:OPEN'])]"/>
+    </munit:execution>
+  </munit:test>
+</mule>

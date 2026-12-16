@@ -20,4 +20,7 @@ Docs: README.md, AGENTS.md; external: brain vault 10-personal/projects/mulesoft/
 
 - Mule CE and public repositories only: no credential, licence or enterprise artifact.
 - It blocks no pull request or release of a connector.
-- `refs/` holds commits of each connector's `main`. Move them after a change there that these applications test, and run the suite.
+- The connectors come from Maven Central, at the versions in `pom.xml` and in the poms of `apps/`, `layers/` and
+  `bench/`. Move them after a release that these applications test, and run the suite. Unreleased code is tested
+  from a folder (`TENAVU_<CONNECTOR>=<folder>`, README).
+- The circuit breaker asks for Mule 4.9.1; its applications pin that runtime while the others run on `mule.version`.

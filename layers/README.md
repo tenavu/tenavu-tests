@@ -2,8 +2,8 @@
 
 `orders-exp-api` (experience, APIkit) calls `orders-prc-api` (process), which calls `orders-sys-api`
 (system) and publishes to an ActiveMQ queue that the process API itself consumes. All three use
-`tenavu-logger` and `tenavu-errors`, and the process and system APIs write `tenavu-audit` events, on Mule CE, from the `1.0.0-SNAPSHOT`
-the three repositories publish to the Central Portal snapshots. The point: **one correlation id
+`tenavu-logger` and `tenavu-errors`, and the process and system APIs write `tenavu-audit` events, on Mule CE, from their
+releases on Maven Central. The point: **one correlation id
 across the three applications' logs**, and **an error of the system API shown at the experience API**
 through the process API, each layer logging one `error` event for the failure it handled.
 
