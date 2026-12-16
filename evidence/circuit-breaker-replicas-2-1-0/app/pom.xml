@@ -21,7 +21,7 @@
     <mule-maven-plugin.version>4.9.1</mule-maven-plugin.version>
     <mule-http-connector.version>1.11.3</mule-http-connector.version>
     <mule-objectstore-connector.version>1.3.2</mule-objectstore-connector.version>
-    <tenavu-circuit-breaker.version>2.1.0</tenavu-circuit-breaker.version>
+    <tenavu-circuit-breaker.version>2.1.1</tenavu-circuit-breaker.version>
     <cloudhub.replicas>2</cloudhub.replicas>
     <cloudhub.osv2>false</cloudhub.osv2>
     <cloudhub.clustered>false</cloudhub.clustered>
