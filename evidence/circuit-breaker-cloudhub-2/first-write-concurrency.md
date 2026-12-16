@@ -1,5 +1,9 @@
 # First-concurrent-write reproducibility
 
+> **Correction, 2026-12-16.** The reading below assumes the state is shared across replicas, which
+> [`cross-replica-proof.md`](cross-replica-proof.md) no longer supports. Needing 8 failures instead of
+> 5 also fits a separate state per replica. The text is kept as it was written.
+
 The validation's open question: is the plugin's documented "no coordination on a circuit's very first
 write, ever" limit reproducible from outside, via near-simultaneous requests to a brand-new
 `circuitKey`? Short answer: **not conclusively from plain HTTP** — but a real, repeatable anomaly
