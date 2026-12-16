@@ -75,3 +75,7 @@ Apache License 2.0, see [LICENSE](LICENSE).
 on a real CloudHub 2.0 deployment with two replicas: the circuit breaker's state shared across replicas,
 its known races, and the cost of its Object Store calls (+5.6 ms median per call). It is a record, not a
 test: nothing here deploys to CloudHub.
+
+[`evidence/circuit-breaker-replicas-2-1-0`](evidence/circuit-breaker-replicas-2-1-0/README.md) checks the connector
+across two replicas: not shared by default; shared with clustering, and with Object Store v2 from 2.1.1
+(2.1.0 fails there).
