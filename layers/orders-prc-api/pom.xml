@@ -27,7 +27,7 @@
     <mule-http-connector.version>1.11.3</mule-http-connector.version>
     <mule-apikit-module.version>1.13.7</mule-apikit-module.version>
     <mule-jms-connector.version>1.10.3</mule-jms-connector.version>
-    <activemq.version>5.19.8</activemq.version>
+    <activemq.version>5.19.9</activemq.version>
     <mule-objectstore-connector.version>1.2.5</mule-objectstore-connector.version>
     <mule-vm-connector.version>2.0.1</mule-vm-connector.version>
   </properties>
